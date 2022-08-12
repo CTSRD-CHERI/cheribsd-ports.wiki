@@ -59,7 +59,7 @@
 
 ### merge-220811-f515b0e
 
-Patches must be rebased for:
+Patches needed to be rebased for:
 * `databases/sqlite3` - 3.39.0,1;
 * `ports-mgmt/pkg` - 1.18.4;
 * `print/harfbuzz` - 5.1.0;
