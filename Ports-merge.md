@@ -64,3 +64,6 @@ Patches needed to be rebased for:
 * `ports-mgmt/pkg` - 1.18.4;
 * `print/harfbuzz` - 5.1.0;
 * `sysutils/tmux` - 3.3a.
+
+Ports needed to be fixed:
+* `math/mpdecimal` needs to use `CC` for `LD` also in case of Clang.
