@@ -1,31 +1,28 @@
 ## Merge steps
 
+On a Morello box:
 1. Create a branch `merge-<YYMMDD>-<short git hash>` based on `main`;
    * `<short git hash>` is a short Git hash of a revision of the main branch in [freebsd/freebsd-ports](/freebsd/freebsd-ports) that you want to merge;
    * `<YYMMDD>` is a date of the above revision.
 2. Merge freebsd-ports into the merge branch;
-3. Resolve conflicts and accept newer port versions;
-4. Downgrade ports, if the merge upgraded them:
-   * `net/rsync`.
-5. Do post-merge tests;
-6. Build all ports from the merge branch at the Poudriere infrastructure;
-7. Compare the list of newly built packages with a list of previously built packages;
-8. Make sure the new package repository isn't missing any important packages;
-9. Upload the new package repository to pkg.CheriBSD.org into a separate directory;
-10. Make sure that important packages can be installed using package managers on a Morello box and they successfully run;
-11. Merge the merge branch into `main`;
-12. Update pkg.CheriBSD.org to point to the new package repository.
-
-## Post-merge tests
-
-1. Check if CheriBSD/CHERI-related patches can be applied after the merge:
+3. Resolve conflicts;
+4. Check if CheriBSD/CHERI-related patches can be applied after the merge:
    ```
    for _port in $(find -E . -regex '.*/files/.*cheri.*' | sed 's@/files/.*@@' | sort | uniq); do
      sudo make -C "${_port}" -s clean patch BATCH=1 NOCLEANDEPENDS=1
    done
    ```
-2. Make sure all ports with patches for CheriABI that haven't been upstreamed can be built;
-3. Make sure important ports can be built and run.
+5. Make sure all ports with patches for CheriABI that haven't been upstreamed can be built;
+6. Make sure important ports can be built.
+
+On a Poudriere infrastructure host:
+1. Build all ports from the merge branch at the Poudriere infrastructure;
+2. Compare the list of newly built packages with a list of previously built packages;
+3. Make sure the new package repository isn't missing any important packages;
+4. Upload the new package repository to pkg.CheriBSD.org into a separate directory;
+5. Make sure that important packages can be installed using package managers on a Morello box and they successfully run;
+6. Merge the merge branch into `main`;
+7. Update pkg.CheriBSD.org to point to the new package repository.
 
 ## Important ports
 
