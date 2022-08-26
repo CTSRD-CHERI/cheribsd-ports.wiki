@@ -57,9 +57,19 @@
 
 ## Merge history
 
+### merge-220826-7861d77
+
+Patches needed to be rebased:
+
+None.
+
+Ports needed to be fixed:
+
+None.
+
 ### merge-220811-f515b0e
 
-Patches needed to be rebased for:
+Patches needed to be rebased:
 * `databases/sqlite3` - 3.39.0,1;
 * `ports-mgmt/pkg` - 1.18.4;
 * `print/harfbuzz` - 5.1.0;
