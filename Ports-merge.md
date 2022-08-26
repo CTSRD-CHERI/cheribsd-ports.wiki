@@ -65,7 +65,7 @@ None.
 
 Ports needed to be fixed:
 
-None.
+* `net/rsync` needs to be a separate port from rsync adapted to CheriABI. A new port `net/rsync31` should be created instead.
 
 ### merge-220811-f515b0e
 
