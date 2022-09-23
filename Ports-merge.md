@@ -54,6 +54,16 @@ On a Poudriere infrastructure host:
 
 ## Merge history
 
+### merge-220923-7d2af59
+
+Patches needed to be rebased:
+
+None.
+
+Ports needed to be fixed:
+
+None.
+
 ### merge-220909-b1c21e7
 
 Patches needed to be rebased:
