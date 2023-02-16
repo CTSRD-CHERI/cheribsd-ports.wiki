@@ -45,25 +45,15 @@ A package can be requested for:
 | --------------------------- | --------------------- | -------------------- | ----- |
 | devel/bison                 | aarch64c              | perl                 | |
 | devel/cmake                 | aarch64c              | libffi               | |
-| devel/gdb-morello           | aarch64 (hybrid)      |                      | Console stack for 22.05.<br />Disable Python features. |
 | devel/gh                    | aarch64c              | go                   | Requires go so low priority |
 | devel/git-lfs               | aarch64c              | libffi, perl         | |
-| devel/llvm-morello          | aarch64 (hybrid)      |                      | Console stack for 22.05 |
 | devel/ninja                 | aarch64c              | python3.8            | |
 | devel/swig                  | aarch64c              | swig                 | swig fails on the configure step |
-| editors/kate                | aarch64<br />aarch64c |                      | GUI stack for 22.05 |
 | editors/vim                 | aarch64<br />aarch64c | libffi               | Console stack for 22.05 |
 | graphics/ImageMagick7-nox11 | aarch64c              | python3.8            | Requested by gp472@ |
-| graphics/libdrm             | aarch64               |                      | GUI stack for 22.05|
-| graphics/mesa-dri           | aarch64               |                      | GUI stack for 22.05 |
-| graphics/okular             | aarch64<br />aarch64c |                      | GUI stack for 22.05 |
 | misc/cloc                   | aarch64c              | perl                 | |
 | net/nss_ldap                | aarch64c              | perl                 | |
 | net/samba413                | aarch64c              |                      | version matters only so far as we need something for cheribuild and qemu |
 | security/gnupg              | aarch64c              | libffi, rhash        | |
-| shells/bash                 | aarch64<br />aarch64c |                      | Console stack for 22.05 |
-| sysutils/tmux               | aarch64<br />aarch64c |                      | Console stack for 22.05.<br />checking for working strtonum... configure: error: |
 | textproc/jq                 | aarch64c              | perl                 | |
 | www/lynx                    | aarch64c              | perl                 | |
-| x11-servers/xorg-server     | aarch64<br />aarch64c |                      | GUI stack for 22.05 |
-| x11/plasma5-plasma-desktop  | aarch64<br />aarch64c |                      | GUI stack for 22.05 |
