@@ -93,6 +93,474 @@ On a Poudriere infrastructure host:
 
 ## Merge history
 
+We keep track of the merge history and encountered conflicts to improve the
+build system and reduce the number of conflicts, e.g. by introducing additional
+ABI-specific flags that can enable or disable features without introducing
+conflicts in port files.
+
+### merge-230804-652d0c1
+
+Patches needed to be rebased:
+
+None.
+
+Build system files needed to be fixed:
+
+* `Mk/Uses/cargo.mk`
+
+* `Mk/Uses/cmake.mk`
+
+* `Mk/Uses/meson.mk`
+
+* `Mk/Uses/python.mk`
+
+Ports needed to be fixed:
+
+* `Mk/bsd.gecko.mk`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `archivers/dpkg`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `chinese/ibus-libpinyin`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `comms/libmodbus`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `databases/memcached`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/Makefile`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/boost-libs`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/cmake-core`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/dbus`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/electron24`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/gdb`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/kf5-kfilemetadata`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/kf5-kio`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/llvm-cheri`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/llvm-devel`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `devel/llvm15`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `editors/kate`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `games/gnuchess`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `games/tome4`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `graphics/mesa-dri`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `graphics/mesa-libs`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `graphics/qt5-wayland`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added `perl5` to `USES`.
+
+    * CheriBSD ports removed `gnome` from `USES` to make it depend on the ABI.
+
+* `japanese/ibus-anthy`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports replaced `python:3.6+` with `python` in `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `lang/rust-bootstrap`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `lang/rust`
+
+  * Differences in `Makefile`.
+
+  * Differences in `pkg-plist`.
+
+* `multimedia/gstreamer1`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added and removed dependencies in `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `net/tigervnc-server`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports modified the `post-configure` target to print commands.
+
+    * CheriBSD ports modified the `post-configure` target to pass autoreconf
+      flags depending on the ABI.
+
+* `print/harfbuzz`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports updated `MESON_ARGS` to a newer port version.
+
+    * CheriBSD ports removed flags from `MESON_ARGS` to make them depend on
+      `GOBJECT` and `GLIB` options that are disabled for CheriABI.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports reorded files.
+
+    * CheriBSD ports added the `GOBJECT` option.
+
+* `security/libgcrypt`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added new lines to modify `CFLAGS`.
+
+    * CheriBSD ports add new lines to modify `CONFIGURE_ARGS` depending on the
+      ABI.
+
+* `security/plasma5-kscreenlocker`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added `security/unix-selfauth-helper` to `RUN_DEPENDS`.
+
+    * CheriBSD ports removed `sysutils/consolekit2` from `RUN_DEPENDS` to depend
+      on the `CONSOLEKIT` option that is disabled for CheriABI.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports added the `CONSOLEKIT` option.
+
+* `security/yapet`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added `USE_CXXSTD` after `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `shells/bash`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports moved lines in the file.
+
+    * CheriBSD ports removed `makeinfo` from `USES` to depend on the `DOCS`
+      option.
+
+* `shells/ksh93`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports bumped `PORTREVISION`.
+
+    * CheriBSD ports cherry-picked another port update.
+
+* `sysutils/kf5-kwallet`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports changed from `security/gpgme-qt5` to `security/gpgme-qt@qt5`
+      in `LIB_DEPENDS`.
+
+    * CheriBSD ports moved `LIB_DEPENDS` to depend on the ABI.
+
+* `sysutils/libudisks`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added `pathfix` to `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `sysutils/opensbi`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports modified `MAKE_ARGS`.
+
+    * CheriBSD ports added unnecessary change to enclose a variable value in
+      quotes.
+
+* `sysutils/plasma5-drkonqi`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added `kdeclarative` to `USE_KDE`.
+
+    * CheriBSD ports made `xmlrpcclient` from `USE_KDE` depend on the ABI.
+
+* `sysutils/plasma5-kde-cli-tools`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports sorted `USES`.
+
+    * CheriBSD ports made `desktop-file-utils` from `USES` depend on the ABI.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports added `DOCS` support.
+
+* `sysutils/plasma5-kinfocenter`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added a dependency in `RUN_DEPENDS`.
+
+    * CheriBSD ports moved `RUN_DEPENDS` to depend on the ABI.
+
+  * Differences in `pkg-plist`:
+
+    * freebsd ports updated `pkg-plist`.
+
+    * cheribsd ports added `docs` support.
+
+* `sysutils/plasma5-kmenuedit`
+
+  * Differences in `pkg-plist`:
+
+    * freebsd ports updated `pkg-plist`.
+
+    * cheribsd ports added `docs` support.
+
+* `sysutils/plasma5-ksysguard`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports introduced new unrelated port changes.
+
+    * CheriBSD ports modified `USES` for CheriABI.
+
+* `sysutils/plasma5-libksysguard`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports fixed style in `USE_KDE`.
+
+    * CheriBSD ports removed `script webkit` from `USE_QT`.
+
+* `sysutils/plasma5-systemsettings`
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports added `DOCS` support.
+
+* `textproc/expat2`
+
+  * Differences in `Makefile`, `pkg-plist` and `distinfo`:
+
+   * FreeBSD ports updated the port.
+
+   * CheriBSD ports cherry-picked another port update.
+
+* `textproc/groff`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports moved `USES` to another line and sorted `CONFIGURE_ARGS`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `textproc/ibus-table`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports renamed `python:3.4+` to `python` in `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
+
+* `textproc/kf5-syntax-highlighting`
+
+  * Differences in `Makefile`:
+
+    * FreeBSD ports added an additional dependency in `USE_QT`.
+
+    * CheriBSD ports enabled the hybrid ABI Perl in `USE_PERL5`.
+
+* `textproc/libxml2`
+
+  * Differences in `distinfo`
+
+    * FreeBSD ports updated the port version
+
+    * CheriBSD ports added patches from the libxml2 upstream
+
+* `www/chromium`
+
+  * Differences in `Makefile`
+
+    * `LLVM_DEFAULT` version was changed for the case a local compiler is older
+      than LLVM 16.
+      Previously, LLVM 13 was preferred but LLVM for Morello based on LLVM 13
+      couldn't process profdata.
+      Given that LLVM for Morello is older than the preferred LLVM 16 in
+      upstream, we can switch back to the original logic and fallback to LLVM 16
+      when using LLVM for Morello.
+
+* `www/firefox`
+
+  * Differences in `Makefile`
+
+    * `MOZ_OPTIONS` was changed in upstream while a condition next to it was
+      changed locally.
+
+* `x11-fonts/fontconfig`
+
+  * Differences in `Makefile` due to an additional `pre-configure` target.
+
+* `x11-toolkits/kf5-kconfigwidgets`
+
+  * Differences in `pkg-plist` due to unsupported port options (`DOCS`).
+
+* `x11-toolkits/qt5-gui`
+
+  * Differences in `Makefile` (`RUN_DEPENDS`).
+
+* `x11-wm/plasma5-kwin`
+
+  * Differences in `Makefile` (`USES`).
+
+  * Differences in `pkg-plist` due to unsupported port options (DOCS).
+
+* `x11/kf5-kded`
+
+  * Differences in `pkg-plist` due to unsupported port options (DOCS).
+
+* `x11/konsole`
+
+  * Differences in `Makefile` (`USE_QT`).
+
+* `x11/libX11`
+
+  * Differences in `distinfo`. The file includes an additional patch checksum.
+
+* `x11/libinput`
+
+  * Differences in `Makefile` (`USES`).
+
+* `x11/plasma5-plasma-desktop`
+
+  * Differences in `Makefile` (`USES`, `OPTIONS_DEFINE`).
+
+  * Differences in `pkg-plist` due to added port potions (CLOCK, DOCS).
+
+* `x11/plasma5-plasma-integration`
+
+  * Differences in `Makefile` (`LIB_DEPENDS`).
+
+* `x11/plasma5-plasma-workspace`
+
+  * Differences in `Makefile` (`USE_KDE`) due to added port options (BALOO,
+    DOCS, QALCULATE, CONSOLEKIT, POLKIT).
+
+  * Differences in `pkg-plist` due to added port options (BALOO, DOCS).
+
+* `x11/sddm`
+
+  * Differences in `Makefile` (`CMAKE_ARGS`) due to added port options (DOCS).
+
+  * Differences in `pkg-plist` due to added port options (DOCS).
+
 ### merge-220923-7d2af59
 
 Patches needed to be rebased:
