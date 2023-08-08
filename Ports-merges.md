@@ -347,15 +347,33 @@ Ports needed to be fixed:
 
 * `lang/rust-bootstrap`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports added `powerpc64` to `ONLY_FOR_ARCHS`.
+
+    * CheriBSD ports added `aarch64` to `ONLY_FOR_ARCHS`.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports updated the port.
+
+    * CheriBSD ports cherry-picked another port update.
 
 * `lang/rust`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports updated the port and changed the logic for PowerPC.
+
+    * CheriBSD ports cherry-picked another port update, changed the
+      bootstrapping compiler to CheriBSD's one and changed LLVM to LLVM for
+      Morello.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports updated the port.
+
+    * CheriBSD ports removed architectures unsupported by CheriBSD.
 
 * `multimedia/gstreamer1`
 
