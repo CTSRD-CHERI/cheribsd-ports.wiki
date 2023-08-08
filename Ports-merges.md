@@ -108,139 +108,226 @@ Build system files needed to be fixed:
 
 * `Mk/Uses/cargo.mk`
 
+  * FreeBSD ports updated `BUILD_DEPENDS` to point at an updated Rust port.
+
+  * CheriBSD ports cherry-picked another Rust update.
+
 * `Mk/Uses/cmake.mk`
+
+  * FreeBSD ports generalised the logic to all `cmake` ports, including
+    `cmake-core` that aims to build `cmake` using an internal `cmake` command.
+
+  * CheriBSD ports modified the logic to allow specifying a custom `cmake`
+    command with `CMAKE_CMD` or fallback to the `cmake` command rather than
+    a specific binary from the local base.
 
 * `Mk/Uses/meson.mk`
 
+  * FreeBSD ports removed a `devel/meson` port version from `BUILD_DEPENDS`.
+
+  * CheriBSD ports modified `BUILD_DEPENDS` to allow specifying a custom `meson`
+    command with `MESON_CMD` or fallback to the hybrid ABI `meson`.
+
 * `Mk/Uses/python.mk`
 
-Ports needed to be fixed:
+  * FreeBSD ports updated the logic for Python 3.
+
+  * CheriBSD ports added a feature to specify a custom Python command with
+    `PYTHON_CMD_RUN`.
 
 * `Mk/bsd.gecko.mk`
 
-  * Differences in `Makefile`.
+  * FreeBSD ports updated `BUILD_DEPENDS` to point at an updated Rust port.
 
-  * Differences in `pkg-plist`.
+  * CheriBSD ports cherry-picked another Rust update.
+
+Ports needed to be fixed:
 
 * `archivers/dpkg`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports removed an empty line alongside `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
 
 * `chinese/ibus-libpinyin`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports removed `USE_PYTHON` alongside `USES`.
+
+    * CheriBSD ports added `localbase` to `USES`.
 
 * `comms/libmodbus`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports implemented the `DOCS` and `MANPAGES` options.
+
+    * CheriBSD ports implemented the `MANPAGES` option.
+
+  * Differences in `pkg-plist`:
+
+    * FreeBSD ports added `DOCS` and `MANPAGES` support.
+
+    * CheriBSD ports added `DOCS` support.
 
 * `databases/memcached`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports rearranged `OPTIONS_*`.
+
+    * CheriBSD ports excluded `SASL` in `OPTIONS` for CheriABI.
 
 * `devel/Makefile`
 
-  * Differences in `Makefile`.
+  * FreeBSD ports added new ports.
 
-  * Differences in `pkg-plist`.
+  * CheriBSD ports added the `devel/mrs` port.
 
 * `devel/boost-libs`
 
-  * Differences in `Makefile`.
+  * Differences in `pkg-plist`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports removed header files from `pkg-plist` and created a
+      separate port `devel/boost-headers` that includes only the headers.
 
 * `devel/cmake-core`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports changed `LIB_DEPENDS` and `CONFIGURE_ARGS`.
+
+    * CheriBSD ports removed `devel/jsoncpp` from `LIB_DEPENDS` to make it
+      conditional on the ABI.
 
 * `devel/dbus`
 
-  * Differences in `Makefile`.
+  * Differences in `distinfo`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports updated the port.
+
+    * CheriBSD ports added a patch.
 
 * `devel/electron24`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
+
+    * FreeBSD ports moved the file from `devel/electron18`.
+
+    * CheriBSD ports enforced to use a compiler from ports instead of a missing
+      system compiler.
 
   * Differences in `pkg-plist`.
 
 * `devel/gdb`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports added new options.
+
+    * CheriBSD ports removed `SOURCE_HIGHLIGHT` from `OPTIONS` because gdb
+      doesn't build with this option set for aarch64.
 
 * `devel/kf5-kfilemetadata`
 
-  * Differences in `Makefile`.
+  * Differences in `pkg-plist`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports added additional options to exclude features for CheriABI
+      that would require dependencies unavailable for CheriABI.
 
 * `devel/kf5-kio`
 
-  * Differences in `Makefile`.
+  * Differences in `pkg-plist`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports updated `pkg-plist`.
+
+    * CheriBSD ports added `DOCS` support.
 
 * `devel/llvm-cheri`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
+  
+    * FreeBSD ports replaced `python:3.6+` with `python` in `_USES_PYTHON`.
+
+    * CheriBSD ports cherry-picked a port update.
 
   * Differences in `pkg-plist`.
 
 * `devel/llvm-devel`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports modified `OPTIONS`, including excluding `FLANG` for
+      `aarch64`.
+
+    * CheriBSD ports excluded `FLANG` in `OPTIONS` for `aarch64`.
 
 * `devel/llvm15`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports restructured the file to separate sections.
+
+    * CheriBSD ports added `FLAG` to excluded `OPTIONS` on `aarch64`.
 
 * `editors/kate`
 
-  * Differences in `Makefile`.
+  * Differences in `pkg-plist`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports removed a file from the list.
+
+    * CheriBSD ports added `DOCS` support.
 
 * `games/gnuchess`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports modifed `USES` to a different line.
+
+    * CheriBSD ports added `localbase` to `USES`.
 
 * `games/tome4`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports modified `CFLAGS` alongside `MAKE_ARGS`.
+
+    * CheriBSD ports modified `CFLAGS` to use double quotes for `CC` and `CXX`
+      in case their values contain spaces, e.g. when passing a compiler command
+      with its flags in `CC` which should not happen but sometimes is the only
+      way to pass the flags to a port.
 
 * `graphics/mesa-dri`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports modified `GALLIUM_DRIVERS` and `MESON_ARGS`.
+
+    * CheriBSD ports modified `VULKAN_DRIVERS` and `MESON_ARGS` depending on the
+      ABI.
+
+  * Differences in `Makefile.common:
+
+    * FreeBSD ports removed `libpthread-stubs` from `BUILD_DEPENDS` and moved
+      `BUILD_DEPENDS` to a different line.
+
+    * CheriBSD ports changed `BUILD_DEPENDS` to depend on `py-mako` from the
+      hybrid ABI local base.
 
 * `graphics/mesa-libs`
 
-  * Differences in `Makefile`.
+  * Differences in `Makefile`:
 
-  * Differences in `pkg-plist`.
+    * FreeBSD ports modified `MESON_ARGS`.
+
+    * CheriBSD ports added additional make variables and modified `MESON_ARGS`.
 
 * `graphics/qt5-wayland`
 
