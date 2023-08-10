@@ -100,9 +100,43 @@ conflicts in port files.
 
 ### merge-230804-652d0c1
 
+Patches that could be dropped:
+
+* `graphics/png` - 1.6.40
+
 Patches needed to be rebased:
 
-None.
+* `databases/sqlite3` - from 3.39.0 to 3.42.0
+
+* `devel/dbus` - 1.14.0 to 1.14.6
+
+* `devel/libepoll-shim` - from 0.0.20220703 to 0.0.20230411
+
+* `devel/libffi` - 
+
+* `graphics/libdrm` - 
+
+* `graphics/libglvnd` - 
+
+* `graphics/mesa-dri` - 
+
+* `lang/tcl86` - from 8.6.12 to 8.6.13
+
+* `ports-mgmt/pkg` - from 1.18.4 to 1.20.5
+
+* `sysutils/plasma5-kde-cli-tools` - 
+
+* `www/firefox` - 
+
+* `x11-servers/xwayland-devel` - 
+
+* `x11-wm/plasma5-kwin` - 
+
+* `x11/plasma5-plasma-desktop` - 
+
+* `x11/plasma5-plasma-workspace` - 
+
+* `x11/sddm` - 
 
 Build system files needed to be fixed:
 
