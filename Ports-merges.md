@@ -16,7 +16,7 @@ On a Morello box:
 1. Check if CheriBSD/CHERI-related patches can be applied after the merge:
 
    ```
-   for _port in $(find -E . -regex '.*/files/.*cheri.*' | sed 's@/files/.*@@' | sort | uniq); do
+   for _port in $(printf "./devel/qt5-buildtools\n"; find -E . -regex '.*/files/.*cheri.*' | sed 's@/files/.*@@' | sort | uniq); do
      sudo make -C "${_port}" -s clean patch BATCH=1 NOCLEANDEPENDS=1
    done
    ```
@@ -104,39 +104,43 @@ Patches that could be dropped:
 
 * `graphics/png` - 1.6.40
 
+* `x11-servers/xwayland-devel` - 21.0.99.1-507 (master at 34446a995)
+
+* `x11/sddm` - 0.20.0
+
 Patches needed to be rebased:
 
 * `databases/sqlite3` - from 3.39.0 to 3.42.0
 
-* `devel/dbus` - 1.14.0 to 1.14.6
+* `devel/dbus` - from 1.14.0 to 1.14.6
+
+* `devel/gnulib` - within the same version
 
 * `devel/libepoll-shim` - from 0.0.20220703 to 0.0.20230411
 
-* `devel/libffi` - 
+* `devel/libffi` - from 3.4.2 to 3.4.4
 
-* `graphics/libdrm` - 
+* `devel/qt5` - from 5.15.5p165 to 5.15.8p157
 
-* `graphics/libglvnd` - 
+* `graphics/libdrm` - from 2.4.113 to 2.4.115
 
-* `graphics/mesa-dri` - 
+* `graphics/libglvnd` - from 1.4.0 to 1.6.0
+
+* `graphics/mesa-dri` - from 21.3.8 to 22.3.7
 
 * `lang/tcl86` - from 8.6.12 to 8.6.13
 
 * `ports-mgmt/pkg` - from 1.18.4 to 1.20.5
 
-* `sysutils/plasma5-kde-cli-tools` - 
+* `sysutils/plasma5-kde-cli-tools` - from 5.24.6 to 5.27.6
 
-* `www/firefox` - 
+* `www/firefox` - from 105.0.1 to 116.0
 
-* `x11-servers/xwayland-devel` - 
+* `x11-wm/plasma5-kwin` - from 5.24.6 to 5.27.6
 
-* `x11-wm/plasma5-kwin` - 
+* `x11/plasma5-plasma-desktop` - from 5.24.6 to 5.27.6
 
-* `x11/plasma5-plasma-desktop` - 
-
-* `x11/plasma5-plasma-workspace` - 
-
-* `x11/sddm` - 
+* `x11/plasma5-plasma-workspace` - from 5.24.6 to 5.27.6
 
 Build system files needed to be fixed:
 
