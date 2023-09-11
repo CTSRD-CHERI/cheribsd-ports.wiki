@@ -115,9 +115,13 @@ On a FreeBSD/arm64 host:
 
 ## Important ports
 
+The following ports should be tested before deploying new package repositories.
+
 ### CheriABI and hybrid ABI
 
 - `databases/sqlite3`
+
+- `devel/autoconf`
 
 - `devel/git`
 
@@ -127,7 +131,7 @@ On a FreeBSD/arm64 host:
 
 - `editors/nano`
 
-- `lang/perl5.32`
+- `lang/perl5.34`
 
 - `lang/tcl86`
 
@@ -141,11 +145,15 @@ On a FreeBSD/arm64 host:
 
 - `sysutils/tmux`
 
+- `x11/cheri-desktop`
+
 ### Hybrid ABI
 
 - `devel/gdb-cheri`
 
 - `devel/llvm-base`
+
+- `devel/cmake-core`
 
 - `devel/meson`
 
@@ -158,6 +166,10 @@ On a FreeBSD/arm64 host:
 - `security/gnupg`
 
 - `www/chromium`
+
+- `www/firefox`
+
+- `x11/cheri-desktop-hybrid-extras`
 
 ## Merge history
 
