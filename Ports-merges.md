@@ -174,6 +174,8 @@ Patches that could be dropped:
 
 * `x11-servers/xwayland-devel` - 21.0.99.1-507 (master at 34446a995)
 
+* `x11/libX11` - 1.8.6
+
 * `x11/sddm` - 0.20.0
 
 Patches needed to be rebased:
