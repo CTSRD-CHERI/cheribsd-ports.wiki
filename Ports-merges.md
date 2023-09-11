@@ -13,6 +13,8 @@ On a Morello box:
 
 1. Resolve conflicts while documenting them in this page to keep track of them.
 
+1. If necessary, update a bootstrapping compiler for Rust.
+
 1. Check if CheriBSD/CHERI-related patches can be applied after the merge:
 
    ```
@@ -44,6 +46,72 @@ On a Poudriere infrastructure host:
 1. Merge the merge branch into `main`.
 
 1. Update pkg.CheriBSD.org to point to the new package repository.
+
+## Rust updates
+
+NOTE: you can ignore this section if a Rust version from CheriBSD ports matches
+the version from the main branch of FreeBSD ports.
+
+Rust requires a bootstrapping compiler -- a compiler from a previous release to
+build the current release.
+FreeBSD provides a bootstrapping compiler for FreeBSD/arm64 but removes it when
+updating Rust in FreeBSD ports.
+The following process must be followed in case there is a mismatch between a
+Rust version from CheriBSD ports and FreeBSD ports and a Rust compiler required
+in CheriBSD ports is not available at distcache.FreeBSD.org/local-distfiles any
+more.
+
+On a FreeBSD/arm64 host:
+
+1. Install Rust.
+
+   ```
+   pkg install rust
+   ```
+
+1. Change the current directory to `lang/rust-bootstrap`.
+
+   ```
+   cd /path/to/cheribsd-ports/lang/rust-bootstrap
+   ```
+
+1. Build distfiles from `lang/rust-bootstrap`.
+
+   ```
+   make stage
+   ```
+
+1. Remember `date` and `version` of the compiler.
+
+   ```
+   j -r .compiler work-aarch64/rustc-<version>-src/src/stage0.json
+   ```
+
+1. Upload distfiles.
+
+   ```
+   rsync -avz work-aarch64/stage/usr/local/rust-bootstrap/aarch64/ cheri-dist:/var/www/pkg.cheribsd.org/local-distfiles/rust/<date>/
+   ```
+
+1. Change the current directory to `lang/rust`.
+
+   ```
+   cd /path/to/cheribsd/ports/lang/rust
+   ```
+
+1. Update `BOOTSTRAPS_DATE` and `RUST_BOOTSTRAP_VERSION` in `Makefile`.
+
+1. Rebuild `distinfo`.
+
+   ```
+   make makesum
+   ```
+
+1. Commit changes.
+
+   ```
+   git commit -v ../rust-bootstrap ../rust
+   ```
 
 ## Important ports
 
