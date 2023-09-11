@@ -147,6 +147,18 @@ The following ports should be tested before deploying new package repositories.
 
 - `x11/cheri-desktop`
 
+- `x11-fm/dolphin`
+
+- `editors/kate`
+
+- `x11/konsole`
+
+- `graphics/okular`
+
+- `x11/sddm`
+
+- `sysutils/seatd`
+
 ### Hybrid ABI
 
 - `devel/gdb-cheri`
