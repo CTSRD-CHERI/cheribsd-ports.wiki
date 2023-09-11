@@ -120,67 +120,38 @@ The following ports should be tested before deploying new package repositories.
 ### CheriABI and hybrid ABI
 
 - `databases/sqlite3`
-
 - `devel/autoconf`
-
 - `devel/git`
-
 - `devel/gmake`
-
 - `devel/pkgconf`
-
-- `editors/nano`
-
-- `lang/perl5.34`
-
-- `lang/tcl86`
-
-- `net/rsync31`
-
-- `ports-mgmt/pkg`
-
-- `security/sudo`
-
-- `shells/bash`
-
-- `sysutils/tmux`
-
-- `x11/cheri-desktop`
-
-- `x11-fm/dolphin`
-
 - `editors/kate`
-
-- `x11/konsole`
-
+- `editors/nano`
 - `graphics/okular`
-
-- `x11/sddm`
-
+- `lang/perl5.34`
+- `lang/tcl86`
+- `net/rsync31`
+- `ports-mgmt/pkg`
+- `security/sudo`
+- `shells/bash`
 - `sysutils/seatd`
+- `sysutils/tmux`
+- `x11-fm/dolphin`
+- `x11/cheri-desktop`
+- `x11/konsole`
+- `x11/sddm`
 
 ### Hybrid ABI
 
-- `devel/gdb-cheri`
-
-- `devel/llvm-base`
-
 - `devel/cmake-core`
-
+- `devel/gdb-cheri`
+- `devel/llvm-base`
 - `devel/meson`
-
 - `devel/ninja`
-
 - `editors/vim`
-
 - `lang/python3`
-
 - `security/gnupg`
-
 - `www/chromium`
-
 - `www/firefox`
-
 - `x11/cheri-desktop-hybrid-extras`
 
 ## Merge history
