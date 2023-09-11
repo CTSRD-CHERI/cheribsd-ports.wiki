@@ -135,7 +135,7 @@ The following ports should be tested before deploying new package repositories.
 
 - `lang/tcl86`
 
-- `net/rsync`
+- `net/rsync31`
 
 - `ports-mgmt/pkg`
 
