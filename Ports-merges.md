@@ -117,7 +117,7 @@ On a FreeBSD/arm64 host:
 
 The following ports should be tested before deploying new package repositories.
 
-### CheriABI and hybrid ABI
+### CheriABI
 
 - `databases/sqlite3`
 - `devel/autoconf`
@@ -133,6 +133,7 @@ The following ports should be tested before deploying new package repositories.
 - `ports-mgmt/pkg`
 - `security/sudo`
 - `shells/bash`
+- `sysutils/cheri-vm-support`
 - `sysutils/seatd`
 - `sysutils/tmux`
 - `x11-fm/dolphin`
@@ -143,10 +144,14 @@ The following ports should be tested before deploying new package repositories.
 ### Hybrid ABI
 
 - `devel/cmake-core`
-- `devel/gdb-cheri`
+- `devel/gdb`
+- `devel/gef`
+- `devel/ghidra`
 - `devel/llvm-base`
+- `devel/llvm-morello-csa`
 - `devel/meson`
 - `devel/ninja`
+- `devel/qemu`
 - `editors/vim`
 - `lang/python3`
 - `security/gnupg`
