@@ -144,14 +144,14 @@ The following ports should be tested before deploying new package repositories.
 ### Hybrid ABI
 
 - `devel/cmake-core`
-- `devel/gdb`
-- `devel/gef`
-- `devel/ghidra`
+- `devel/gdb-cheri`
+- `devel/gef-cheri`
+- `devel/ghidra-cheri`
 - `devel/llvm-base`
 - `devel/llvm-morello-csa`
 - `devel/meson`
 - `devel/ninja`
-- `devel/qemu`
+- `devel/qemu-cheri`
 - `editors/vim`
 - `lang/python3`
 - `security/gnupg`
