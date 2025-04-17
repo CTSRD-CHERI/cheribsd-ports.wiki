@@ -155,6 +155,7 @@ The following ports should be tested before deploying new package repositories.
 - `editors/vim`
 - `lang/python3`
 - `security/gnupg`
+- `sysutils/screen`
 - `www/chromium`
 - `www/firefox`
 - `x11/cheri-desktop-hybrid-extras`
