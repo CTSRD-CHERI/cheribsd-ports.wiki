@@ -119,46 +119,40 @@ The following ports should be tested before deploying new package repositories.
 
 ### CheriABI
 
-- `databases/sqlite3`
-- `devel/autoconf`
-- `devel/git`
-- `devel/gmake`
-- `devel/pkgconf`
-- `editors/kate`
-- `editors/nano`
-- `graphics/okular`
-- `lang/perl5.34`
-- `lang/tcl86`
-- `net/rsync31`
-- `ports-mgmt/pkg`
-- `security/sudo`
-- `shells/bash`
-- `sysutils/cheri-vm-support`
-- `sysutils/seatd`
-- `sysutils/tmux`
-- `x11-fm/dolphin`
-- `x11/cheri-desktop`
-- `x11/konsole`
-- `x11/sddm`
+```
+pkg64c install -y \
+    pkg \
+    cheri-desktop \
+    cheri-vm-support \
+    sqlite3 \
+    autoconf \
+    git \
+    gmake \
+    pkgconf \
+    nano \
+    rsync31 \
+    sudo \
+    bash \
+    tmux
+```
 
 ### Hybrid ABI
 
-- `devel/cmake-core`
-- `devel/gdb-cheri`
-- `devel/gef-cheri`
-- `devel/ghidra-cheri`
-- `devel/llvm-base`
-- `devel/llvm-morello-csa`
-- `devel/meson`
-- `devel/ninja`
-- `devel/qemu-cheri`
-- `editors/vim`
-- `lang/python3`
-- `security/gnupg`
-- `sysutils/screen`
-- `www/chromium`
-- `www/firefox`
-- `x11/cheri-desktop-hybrid-extras`
+```
+pkg64 install -y \
+    llvm-base \
+    llvm-morello-c18n \
+    gdb-cheri \
+    cheri-desktop-hybrid-extras \
+    gef-cheri \
+    ghidra-cheri \
+    cmake-core \
+    meson \
+    ninja \
+    qemu-cheri \
+    vim \
+    python3
+```
 
 ## Merge history
 
