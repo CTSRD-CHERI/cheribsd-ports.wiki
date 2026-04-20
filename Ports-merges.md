@@ -124,6 +124,8 @@ pkg64c install -y \
     pkg \
     cheri-desktop \
     cheri-vm-support \
+    chromium-deps \
+    cheribsd-update \
     sqlite3 \
     autoconf \
     git \
